@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add('js');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cyrille Tchuidjang Tchanga | Support TI et administration de systèmes, Montréal</title>
 <meta name="description" content="Diplômé en génie informatique (équivalence WES de niveau maîtrise) à Montréal, orienté vers l'intelligence artificielle. Python, SQL, systèmes Windows et Linux.">
@@ -41,9 +42,24 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 /* En-tête */
 header.haut{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 28px;padding-block:20px;border-bottom:1px solid var(--trait)}
 .sig{font-weight:800;color:var(--encre);text-decoration:none;letter-spacing:-.01em}
-nav ul{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0;padding:0;list-style:none}
+nav ul{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin:0;padding:0;list-style:none}
 nav a{color:var(--douce);text-decoration:none;font-size:.95rem;padding-block:4px;border-bottom:2px solid transparent}
 nav a:hover{color:var(--encre);border-bottom-color:var(--accent)}
+.bascule{font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;background:transparent;color:var(--encre);border:1.5px solid var(--trait);border-radius:6px;padding:3px 12px}
+.bascule:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Interactions (JavaScript) */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.visible{opacity:1;transform:none}
+#contenu{transition:opacity .16s ease}
+#contenu.fondu{opacity:0}
+nav a[aria-current]{color:var(--encre);border-bottom-color:var(--accent)}
+@media (min-width:761px){
+  html{scroll-padding-top:84px}
+  header.haut{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--fond) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none}}
+@media print{.js .reveal{opacity:1;transform:none}}
 
 /* Hero */
 .hero{padding-block:84px 64px}
@@ -78,15 +94,16 @@ section.bloc{padding-block:64px;border-top:1px solid var(--trait);scroll-margin-
 .comp dd{margin:0;color:var(--douce)}
 @media (max-width:620px){.comp div{grid-template-columns:1fr}}
 
-/* Projet */
+/* Projets */
 .projet{padding:28px;border:1px solid var(--trait);border-radius:16px;background:var(--surface)}
+.projet + .projet{margin-top:20px}
 .projet h3{margin:0 0 4px;font-size:1.3rem}
 .projet .meta{margin:0 0 14px;color:var(--douce);font-size:.95rem}
 .projet ul{margin:0;padding-left:20px}
 .projet li{margin:6px 0}
-.projet + .projet{margin-top:20px}
+.projet p.lien{margin:16px 0 0}
 
-/* Parcours : vraie chronologie */
+/* Parcours : chronologie */
 .chrono{list-style:none;margin:0;padding:0;border-left:2px solid var(--trait)}
 .chrono li{position:relative;padding:0 0 36px 28px}
 .chrono li:last-child{padding-bottom:0}
@@ -124,165 +141,260 @@ footer{padding-block:36px 48px;color:var(--douce);font-size:.9rem}
 </style>
 </head>
 <body>
-<a class="saut" href="#contenu">Aller au contenu</a>
+<a class="saut" href="#contenu" data-en="Skip to content">Aller au contenu</a>
 
 <header class="wrap haut">
   <a class="sig" href="#accueil">Cyrille Aubry Tchuidjang Tchanga</a>
-  <nav aria-label="Navigation principale">
+  <nav aria-label="Navigation principale" data-en-aria="Main navigation">
     <ul>
-      <li><a href="#profil">Profil</a></li>
-      <li><a href="#competences">Compétences</a></li>
-      <li><a href="#projet">Projet</a></li>
-      <li><a href="#parcours">Expérience</a></li>
-      <li><a href="#formation">Formation</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#profil" data-en="Profile">Profil</a></li>
+      <li><a href="#competences" data-en="Skills">Compétences</a></li>
+      <li><a href="#projet" data-en="Projects">Projets</a></li>
+      <li><a href="#parcours" data-en="Experience">Expérience</a></li>
+      <li><a href="#formation" data-en="Education">Formation</a></li>
+      <li><a href="#contact" data-en="Contact">Contact</a></li>
+      <li><button class="bascule" id="bascule" type="button" lang="en" aria-label="Afficher le site en anglais">English</button></li>
     </ul>
   </nav>
 </header>
 
 <main id="contenu">
   <section class="wrap hero" id="accueil" aria-labelledby="titre-hero">
-    <span class="statut">Disponible à Montréal, Québec</span>
+    <span class="statut" data-en="Available in Montréal, Québec">Disponible à Montréal, Québec</span>
     <h1 id="titre-hero">Cyrille Tchuidjang Tchanga</h1>
-    <p class="accroche">
-  Diplômé en génie informatique, orienté vers l’intelligence artificielle.
-  J’ai administré des systèmes Windows et Linux et conçu des bases de données SQL.
-</p>
+    <p class="accroche" data-en="Computer engineering graduate, moving into artificial intelligence. I have administered Windows and Linux systems and designed SQL databases.">Diplômé en génie informatique, orienté vers l’intelligence artificielle. J’ai administré des systèmes Windows et Linux et conçu des bases de données SQL.</p>
     <div class="actions">
-      <a class="btn plein" href="CV-Cyrille-Tchuidjang-Tchanga.pdf" download>Télécharger mon CV</a>
-      <a class="btn" href="#contact">Me contacter</a>
+      <a class="btn plein" href="CV-Cyrille-Tchuidjang-Tchanga.pdf" download data-en="Download my résumé">Télécharger mon CV</a>
+      <a class="btn" href="#contact" data-en="Contact me">Me contacter</a>
     </div>
 
     <dl class="faits">
-      <div><dt>Diplôme</dt><dd>Ingénieur en génie informatique</dd></div>
-      <div><dt>Équivalence</dt><dd>WES : Master’s degree</dd></div>
-      <div><dt>Langues</dt><dd>Français et anglais</dd></div>
-      <div><dt>Expérience</dt><dd>Cameroun, Tunisie, Canada</dd></div>
+      <div><dt data-en="Degree">Diplôme</dt><dd data-en="Computer engineering">Génie informatique</dd></div>
+      <div><dt data-en="Equivalency">Équivalence</dt><dd data-en="WES: Master’s degree">WES : Master’s degree</dd></div>
+      <div><dt data-en="Languages">Langues</dt><dd data-en="French and English">Français et anglais</dd></div>
+      <div><dt data-en="Experience">Expérience</dt><dd data-en="Cameroon, Tunisia, Canada">Cameroun, Tunisie, Canada</dd></div>
     </dl>
   </section>
 
   <section class="wrap bloc" id="profil" aria-labelledby="t-profil">
     <div class="cols">
-      <h2 id="t-profil">Profil</h2>
+      <h2 id="t-profil" data-en="Profile">Profil</h2>
       <div class="texte">
-  <p>
-    Je me dirige vers l’intelligence artificielle. Diplômé en génie informatique,
-    je m’appuie sur mes bases en programmation (Python, Java, C#), en bases de
-    données SQL et en systèmes pour me spécialiser dans ce domaine.
-  </p>
-  <p class="douce">
-    Avant cela, j’ai travaillé sur le terrain : gestion d’un parc informatique,
-    support aux utilisateurs, administration Windows et Linux, puis des stages en
-    développement logiciel et en support. J’en ai gardé de la rigueur, le goût de
-    la documentation et l’habitude de résoudre des problèmes concrets.
-  </p>
-</div>
+        <p data-en="I am moving toward artificial intelligence. As a computer engineering graduate, I rely on my foundations in programming (Python, Java, C#), SQL databases and systems to specialize in this field.">Je me dirige vers l’intelligence artificielle. Diplômé en génie informatique, je m’appuie sur mes bases en programmation (Python, Java, C#), en bases de données SQL et en systèmes pour me spécialiser dans ce domaine.</p>
+        <p class="douce" data-en="Before that, I worked in the field: managing an IT equipment fleet, supporting users, administering Windows and Linux, then software development and IT support internships. I kept a methodical approach, the habit of documenting my work and a focus on solving concrete problems.">Avant cela, j’ai travaillé sur le terrain : gestion d’un parc informatique, support aux utilisateurs, administration Windows et Linux, puis des stages en développement logiciel et en support. J’en ai gardé de la rigueur, le goût de la documentation et l’habitude de résoudre des problèmes concrets.</p>
+      </div>
+    </div>
   </section>
 
   <section class="wrap bloc" id="competences" aria-labelledby="t-comp">
     <div class="cols">
-      <h2 id="t-comp">Compétences</h2>
+      <h2 id="t-comp" data-en="Skills">Compétences</h2>
       <dl class="comp">
-        <div><dt>Systèmes et support</dt><dd>Windows, Linux, gestion des incidents, parc informatique, réseaux, gestion des accès, maintenance préventive et corrective</dd></div>
-        <div><dt>Données et outils</dt><dd>SQL, Microsoft Access, Microsoft 365, OpenText DMS, suite Microsoft Office</dd></div>
-        <div><dt>Développement</dt><dd>Python, Java, C#, C++, HTML, CSS, ReactJS</dd></div>
+        <div><dt data-en="Systems and support">Systèmes et support</dt><dd data-en="Windows, Linux, incident management, IT equipment fleet, networks, access management, preventive and corrective maintenance">Windows, Linux, gestion des incidents, parc informatique, réseaux, gestion des accès, maintenance préventive et corrective</dd></div>
+        <div><dt data-en="Data and tools">Données et outils</dt><dd data-en="SQL, Microsoft Access, Microsoft 365, OpenText DMS, Microsoft Office">SQL, Microsoft Access, Microsoft 365, OpenText DMS, suite Microsoft Office</dd></div>
+        <div><dt data-en="Development">Développement</dt><dd>Python, Java, C#, C++, HTML, CSS, ReactJS</dd></div>
+        <div><dt data-en="Machine learning">Apprentissage automatique</dt><dd data-en="pandas, scikit-learn, TF-IDF text classification, model evaluation (learning in progress)">pandas, scikit-learn, classification de texte TF-IDF, évaluation de modèles (apprentissage en cours)</dd></div>
       </dl>
     </div>
   </section>
 
   <section class="wrap bloc" id="projet" aria-labelledby="t-projet">
-  <h2 id="t-projet">Projets</h2>
+    <h2 id="t-projet" data-en="Projects">Projets</h2>
 
-  <article class="projet">
-    <h3>Classificateur de tickets de support TI</h3>
-    <p class="meta">Projet personnel en intelligence artificielle, Python et scikit-learn (2026)</p>
-    <ul>
-      <li>Modèle de classification de texte qui range une demande d’utilisateur dans l’une de 5 catégories : réseau, accès et comptes, matériel, logiciel, messagerie.</li>
-      <li>Jeu de données synthétique d’environ 150 tickets en français, enrichi avec du vocabulaire réel du terrain.</li>
-      <li>Précision passée de 61 % à environ 75 % grâce à une meilleure représentation du texte, avec analyse des erreurs et règles de classement documentées.</li>
-      <li>Les tickets dont le tri est incertain sont signalés pour une vérification par un technicien.</li>
-    </ul>
-    <p><a href="https://github.com/tchangaaubry552-pixel/classificateur-tickets-support" target="_blank" rel="noopener">Voir le code sur GitHub</a></p>
-  </article>
+    <article class="projet">
+      <h3 data-en="IT support ticket classifier">Classificateur de tickets de support TI</h3>
+      <p class="meta" data-en="Personal artificial intelligence project, Python and scikit-learn (2026)">Projet personnel en intelligence artificielle, Python et scikit-learn (2026)</p>
+      <ul>
+        <li data-en="Text classification model that sorts a user request into one of 5 categories: network, account access, hardware, software, email.">Modèle de classification de texte qui range une demande d’utilisateur dans l’une de 5 catégories : réseau, accès et comptes, matériel, logiciel, messagerie.</li>
+        <li data-en="Synthetic dataset of about 150 tickets in French, enriched with real vocabulary from the field.">Jeu de données synthétique d’environ 150 tickets en français, enrichi avec du vocabulaire réel du terrain.</li>
+        <li data-en="Accuracy raised from 61% to about 75% through a better text representation, with error analysis and documented classification rules. The test set is small, so these figures are indicative.">Précision passée de 61 % à environ 75 % grâce à une meilleure représentation du texte, avec analyse des erreurs et règles de classement documentées. Le jeu de test est petit : ces chiffres sont indicatifs.</li>
+        <li data-en="Tickets with an uncertain classification are flagged for a technician to review.">Les tickets dont le tri est incertain sont signalés pour une vérification par un technicien.</li>
+      </ul>
+      <p class="lien"><a href="https://github.com/tchangaaubry552-pixel/classificateur-tickets-support" target="_blank" rel="noopener" data-en="View the code on GitHub">Voir le code sur GitHub</a></p>
+    </article>
 
-  <article class="projet">
-    <h3>Application de gestion des employés</h3>
-    <p class="meta">Stage en développement logiciel chez GeoAdvantage SARL, Yaoundé (2022)</p>
-    <ul>
-      <li>Conception et manipulation de la base de données SQL.</li>
-      <li>Développement de fonctionnalités de l’application.</li>
-      <li>Rédaction des spécifications techniques.</li>
-      <li>Réalisation de tests unitaires.</li>
-    </ul>
-  </article>
-</section>
+    <article class="projet">
+      <h3 data-en="Employee management application">Application de gestion des employés</h3>
+      <p class="meta" data-en="Software development internship at GeoAdvantage SARL, Yaoundé (2022)">Stage en développement logiciel chez GeoAdvantage SARL, Yaoundé (2022)</p>
+      <ul>
+        <li data-en="Design and handling of the SQL database.">Conception et manipulation de la base de données SQL.</li>
+        <li data-en="Development of application features.">Développement de fonctionnalités de l’application.</li>
+        <li data-en="Writing of technical specifications.">Rédaction des spécifications techniques.</li>
+        <li data-en="Unit testing.">Réalisation de tests unitaires.</li>
+      </ul>
+    </article>
+  </section>
 
   <section class="wrap bloc" id="parcours" aria-labelledby="t-exp">
-    <h2 id="t-exp">Expérience</h2>
+    <h2 id="t-exp" data-en="Experience">Expérience</h2>
     <ol class="chrono">
       <li>
-        <span class="quand">Octobre 2023 à juillet 2024</span>
-        <h3>Stagiaire en support informatique</h3>
+        <span class="quand" data-en="October 2023 to July 2024">Octobre 2023 à juillet 2024</span>
+        <h3 data-en="IT Support Intern">Stagiaire en support informatique</h3>
         <p class="ou">ARGOS, Tunis</p>
         <ul>
-          <li>Installation, configuration et administration de systèmes Windows et Linux.</li>
-          <li>Support aux utilisateurs, suivi des demandes et résolution d’incidents.</li>
-          <li>Maintenance préventive et corrective des équipements.</li>
-          <li>Collaboration avec les équipes techniques, dans le respect des procédures.</li>
+          <li data-en="Installation, configuration and administration of Windows and Linux systems.">Installation, configuration et administration de systèmes Windows et Linux.</li>
+          <li data-en="User support, request tracking and incident resolution.">Support aux utilisateurs, suivi des demandes et résolution d’incidents.</li>
+          <li data-en="Preventive and corrective equipment maintenance.">Maintenance préventive et corrective des équipements.</li>
+          <li data-en="Collaboration with technical teams, in line with procedures.">Collaboration avec les équipes techniques, dans le respect des procédures.</li>
         </ul>
       </li>
       <li>
-        <span class="quand">Janvier à juin 2022</span>
-        <h3>Stagiaire en développement logiciel</h3>
+        <span class="quand" data-en="January to June 2022">Janvier à juin 2022</span>
+        <h3 data-en="Software Development Intern">Stagiaire en développement logiciel</h3>
         <p class="ou">GeoAdvantage SARL, Yaoundé</p>
         <ul>
-          <li>Contribution à une application de gestion des employés.</li>
-          <li>Conception et manipulation de bases de données SQL.</li>
-          <li>Rédaction de spécifications techniques et réalisation de tests unitaires.</li>
+          <li data-en="Contribution to an employee management application.">Contribution à une application de gestion des employés.</li>
+          <li data-en="Design and handling of SQL databases.">Conception et manipulation de bases de données SQL.</li>
+          <li data-en="Writing of technical specifications and unit tests.">Rédaction de spécifications techniques et réalisation de tests unitaires.</li>
         </ul>
       </li>
       <li>
-        <span class="quand">Septembre 2012 à mai 2016</span>
-        <h3>Gestionnaire de parc informatique</h3>
+        <span class="quand" data-en="September 2012 to May 2016">Septembre 2012 à mai 2016</span>
+        <h3 data-en="IT Equipment Manager">Gestionnaire de parc informatique</h3>
         <p class="ou">Dekoders Informatique et Services, Douala</p>
         <ul>
-          <li>Administration du parc et installation des postes de travail.</li>
-          <li>Installation, configuration et mise à niveau des systèmes Windows.</li>
-          <li>Diagnostic et résolution des incidents matériels et logiciels.</li>
-          <li>Support aux utilisateurs et gestion des accès.</li>
+          <li data-en="Administration of the equipment fleet and workstation setup.">Administration du parc et installation des postes de travail.</li>
+          <li data-en="Installation, configuration and upgrade of Windows systems.">Installation, configuration et mise à niveau des systèmes Windows.</li>
+          <li data-en="Diagnosis and resolution of hardware and software incidents.">Diagnostic et résolution des incidents matériels et logiciels.</li>
+          <li data-en="User support and access management.">Support aux utilisateurs et gestion des accès.</li>
         </ul>
       </li>
     </ol>
   </section>
 
   <section class="wrap bloc" id="formation" aria-labelledby="t-form">
-    <h2 id="t-form">Formation et engagement</h2>
+    <h2 id="t-form" data-en="Education and volunteering">Formation et engagement</h2>
     <div class="duo">
       <article>
-        <h3>Diplôme national d’ingénieur en génie informatique</h3>
-        <p>Faculté Privée de Montplaisir, Tunisie, juin 2022</p>
-        <p class="fort">Équivalence WES : Master’s degree</p>
+        <h3 data-en="National Engineering Degree in Computer Engineering">Diplôme national d’ingénieur en génie informatique</h3>
+        <p data-en="Faculté Privée de Montplaisir, Tunisia, June 2022">Faculté Privée de Montplaisir, Tunisie, juin 2022</p>
+        <p class="fort" data-en="WES equivalency: Master’s degree">Équivalence WES : Master’s degree</p>
       </article>
       <article>
-        <h3>Bénévolat dans les clubs Rotaract</h3>
-        <p>Yaoundé Mbankolo et Tunis Les Berges du Lac</p>
-        <p>Projets communautaires et humanitaires, activités solidaires et sensibilisation aux outils numériques.</p>
+        <h3 data-en="Volunteering with Rotaract clubs">Bénévolat dans les clubs Rotaract</h3>
+        <p data-en="Yaoundé Mbankolo and Tunis Les Berges du Lac">Yaoundé Mbankolo et Tunis Les Berges du Lac</p>
+        <p data-en="Community and humanitarian projects, solidarity activities and awareness of digital tools.">Projets communautaires et humanitaires, activités solidaires et sensibilisation aux outils numériques.</p>
       </article>
     </div>
   </section>
 
   <section class="wrap bloc" id="contact" aria-labelledby="t-contact" style="border-top:0">
     <div class="contact">
-      <h2 id="t-contact">Parlons de votre équipe TI</h2>
-      <p>Je cherche un poste en support TI ou en administration de systèmes à Montréal. Écrivez-moi, je réponds rapidement.</p>
+      <h2 id="t-contact" data-en="Let’s talk about your IT team">Parlons de votre équipe TI</h2>
+      <p data-en="I am looking for an IT support or systems administration role in Montréal, while building my skills in artificial intelligence. Write to me, I reply quickly.">Je cherche un poste en support TI ou en administration de systèmes à Montréal, tout en développant mes compétences en intelligence artificielle. Écrivez-moi, je réponds rapidement.</p>
       <div class="actions">
-        <a class="btn plein" href="mailto:tchangaaubry552@gmail.com">Envoyer un courriel</a>
-        <a class="btn" href="https://www.linkedin.com/in/cyrille-aubry-tchuidjang-tchanga-35b92a354/" rel="noopener">Voir mon LinkedIn</a>
+        <a class="btn plein" href="mailto:tchangaaubry552@gmail.com" data-en="Send an email">Envoyer un courriel</a>
+        <a class="btn" href="https://github.com/tchangaaubry552-pixel" target="_blank" rel="noopener" data-en="View my GitHub">Voir mon GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/cyrille-aubry-tchuidjang-tchanga-35b92a354/" rel="noopener" data-en="View my LinkedIn">Voir mon LinkedIn</a>
       </div>
     </div>
   </section>
 </main>
 
 <footer class="wrap">© 2026 Cyrille Tchuidjang Tchanga. Montréal, Québec.</footer>
+
+<script>
+(function () {
+  var textes = document.querySelectorAll('[data-en]');
+  var navs = document.querySelectorAll('[data-en-aria]');
+  var bouton = document.getElementById('bascule');
+  var description = document.querySelector('meta[name="description"]');
+
+  // On garde la version française d'origine pour pouvoir y revenir
+  textes.forEach(function (el) { el.setAttribute('data-fr', el.textContent); });
+  navs.forEach(function (el) { el.setAttribute('data-fr-aria', el.getAttribute('aria-label')); });
+
+  var TITRE = {
+    fr: document.title,
+    en: 'Cyrille Tchuidjang Tchanga | IT Support and Systems Administration, Montréal'
+  };
+  var DESC = {
+    fr: description.getAttribute('content'),
+    en: 'Computer engineering graduate (WES Master\u2019s-level equivalency) in Montréal, moving into artificial intelligence. Python, SQL, Windows and Linux systems.'
+  };
+
+  function langueInitiale() {
+    var demandee = new URLSearchParams(location.search).get('lang');
+    if (demandee === 'fr' || demandee === 'en') return demandee;
+    try {
+      var enregistree = localStorage.getItem('langue');
+      if (enregistree === 'fr' || enregistree === 'en') return enregistree;
+    } catch (e) {}
+    return (navigator.language || 'fr').toLowerCase().indexOf('en') === 0 ? 'en' : 'fr';
+  }
+
+  function appliquer(langue) {
+    textes.forEach(function (el) { el.textContent = el.getAttribute('data-' + langue); });
+    navs.forEach(function (el) {
+      el.setAttribute('aria-label', langue === 'en' ? el.getAttribute('data-en-aria') : el.getAttribute('data-fr-aria'));
+    });
+    document.documentElement.lang = langue;
+    document.title = TITRE[langue];
+    description.setAttribute('content', DESC[langue]);
+    if (langue === 'en') {
+      bouton.textContent = 'Français';
+      bouton.lang = 'fr';
+      bouton.setAttribute('aria-label', 'Afficher le site en français');
+    } else {
+      bouton.textContent = 'English';
+      bouton.lang = 'en';
+      bouton.setAttribute('aria-label', 'Show the site in English');
+    }
+    bouton.dataset.langue = langue;
+  }
+
+  var mouvementReduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var contenu = document.getElementById('contenu');
+
+  bouton.addEventListener('click', function () {
+    var nouvelle = bouton.dataset.langue === 'en' ? 'fr' : 'en';
+    try { localStorage.setItem('langue', nouvelle); } catch (e) {}
+    if (mouvementReduit) { appliquer(nouvelle); return; }
+    // Petit fondu : le contenu disparaît, change de langue, puis réapparaît
+    contenu.classList.add('fondu');
+    setTimeout(function () {
+      appliquer(nouvelle);
+      contenu.classList.remove('fondu');
+    }, 160);
+  });
+
+  appliquer(langueInitiale());
+
+  // Apparition en douceur des sections quand on arrive dessus
+  var sections = document.querySelectorAll('section.bloc');
+  if ('IntersectionObserver' in window && !mouvementReduit) {
+    var apparition = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          apparition.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    sections.forEach(function (s) {
+      s.classList.add('reveal');
+      apparition.observe(s);
+    });
+  }
+
+  // Met en évidence dans le menu la section affichée à l'écran
+  if ('IntersectionObserver' in window) {
+    var liens = {};
+    document.querySelectorAll('nav a[href^="#"]').forEach(function (a) {
+      liens[a.getAttribute('href').slice(1)] = a;
+    });
+    var suivi = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (e) {
+        if (e.isIntersecting && liens[e.target.id]) {
+          Object.keys(liens).forEach(function (id) { liens[id].removeAttribute('aria-current'); });
+          liens[e.target.id].setAttribute('aria-current', 'true');
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    document.querySelectorAll('main section[id]').forEach(function (s) { suivi.observe(s); });
+  }
+})();
+</script>
 </body>
 </html>
